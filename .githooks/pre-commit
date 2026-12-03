@@ -1,0 +1,31 @@
+#!/bin/sh
+# Blocks a commit whose staged lines look like a secret or personal data.
+#
+# Generic patterns are always checked. Machine-specific ones (your domain, your
+# LAN range, local passwords) live in .git/secret-patterns, one extended regexp
+# per line, and are never committed:
+#
+#   printf '%s\n' 'my-domain\.ru|10\.0\.0\.' > "$(git rev-parse --git-dir)/secret-patterns"
+#
+# Personal values belong in the profile's cordis.patch.yml, not in this repository.
+set -eu
+
+git_dir=$(git rev-parse --git-dir)
+generic='ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-or-v1-[a-f0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY'
+patterns=$generic
+if [ -f "$git_dir/secret-patterns" ]; then
+  local_patterns=$(grep -v '^[[:space:]]*$' "$git_dir/secret-patterns" | paste -sd '|' - || true)
+  if [ -n "${local_patterns:-}" ]; then
+    patterns="$generic|$local_patterns"
+  fi
+fi
+
+added=$(git diff --cached -U0 --no-color | grep -E '^\+' | grep -v '^+++' || true)
+if [ -n "$added" ] && printf '%s\n' "$added" | grep -qE "$patterns"; then
+  echo "pre-commit: staged content looks like a secret or personal data:" >&2
+  printf '%s\n' "$added" | grep -nE "$patterns" | head -5 >&2
+  echo "Keep such values in the profile's cordis.patch.yml, not in this repository." >&2
+  exit 1
+fi
+
+exit 0

@@ -174,6 +174,22 @@ If the domain answers `404` on every request, the key is missing — use the ful
 - If the machine's LAN address changes (another Wi-Fi network), update the proxy upstream. Nothing
   in this plugin discovers that for you.
 
+## Protecting secrets
+
+The repository is meant to stay impersonal. Domain names, LAN addresses, access keys and tokens
+belong in your profile's `cordis.patch.yml`, which is never versioned here.
+
+A pre-commit hook is included. Enable it once per clone and teach it your own patterns:
+
+```sh
+git config core.hooksPath .githooks
+printf '%s\n' 'my-domain\.ru|10\.0\.0\.' > "$(git rev-parse --git-dir)/secret-patterns"
+```
+
+The hook blocks a commit when staged lines match a generic secret shape (`ghp_…`, `sk-or-v1-…`,
+`BEGIN … PRIVATE KEY`) or one of your local patterns. `.git/secret-patterns` never leaves your
+machine.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

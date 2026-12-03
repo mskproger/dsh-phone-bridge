@@ -1,6 +1,6 @@
 {
   "name": "dsh-phone-bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open your running DeepSeek Harness on a phone through a TLS reverse proxy, protected by an access key",
   "type": "module",
   "license": "MIT",
