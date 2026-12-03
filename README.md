@@ -174,6 +174,20 @@ If the domain answers `404` on every request, the key is missing — use the ful
 - If the machine's LAN address changes (another Wi-Fi network), update the proxy upstream. Nothing
   in this plugin discovers that for you.
 
+## Updating
+
+The plugin manager refuses to install a package that is already present (`already-installed`), so an
+update is an explicit pair — remove, then install:
+
+```sh
+dsh plugin --profile web remove dsh-phone-bridge
+dsh plugin --profile web add github:mskproger/dsh-phone-bridge
+```
+
+In the Desktop app use **Plugins → Remove**, then **Add plugin** with the same git reference.
+State the plugin keeps — the access key, the generated link — survives, because it lives in
+`$DSH_HOME/phone-bridge.json`, not in the package.
+
 ## Protecting secrets
 
 The repository is meant to stay impersonal. Domain names, LAN addresses, access keys and tokens
