@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Мост на телефон",
+    "description": "Отдаёт этот запущенный Harness на телефон через loopback-прокси с ключом доступа.",
+    "detail": "docs/DETAIL.md"
+  }
+}

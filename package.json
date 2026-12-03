@@ -1,0 +1,50 @@
+{
+  "name": "dsh-phone-bridge",
+  "version": "1.0.0",
+  "description": "Open your running DeepSeek Harness on a phone through a TLS reverse proxy, protected by an access key",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alex (mskproger)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mskproger/dsh-phone-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mskproger/dsh-phone-bridge/issues"
+  },
+  "homepage": "https://github.com/mskproger/dsh-phone-bridge#readme",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "pwa",
+    "remote-access",
+    "reverse-proxy"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./bridge": "./bridge.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "bridge.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.ru.md",
+    "LICENSE",
+    "docs",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

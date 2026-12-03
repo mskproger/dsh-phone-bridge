@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local state and secrets
+phone-bridge.json
+*.log
+.env
+.env.*
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

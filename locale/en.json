@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Phone bridge",
+    "description": "Serves this running Harness to a phone through a loopback proxy protected by an access key.",
+    "detail": "docs/DETAIL.md"
+  }
+}
