@@ -65,13 +65,13 @@ WebSocket-апгрейды тоже проксируются, поэтому ж�
 dsh plugin --profile web add github:mskproger/dsh-phone-bridge
 ```
 
-Затем добавьте имя пакета в `dsh.profile.bundles` в `package.json` этого профиля:
+Команда ставит пакет и сама дописывает его в `dsh.profile.bundles` в `package.json` профиля.
+После этого перезапустите профиль. Если ставите своим менеджером пакетов — добавьте
+`dsh-phone-bridge` в `dsh.profile.bundles` вручную, иначе бандл не загрузится.
 
-```json
-{
-  "dsh": { "profile": { "bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-phone-bridge"] } }
-}
-```
+На prerelease-версиях DSH установка может сообщить о несовместимости из-за `engines.dsh`:
+разрешите плагин через version exemption в менеджере плагинов или удалите поле `engines.dsh` из
+`package.json`.
 
 ## Настройка
 
